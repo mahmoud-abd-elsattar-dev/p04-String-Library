@@ -1,12 +1,7 @@
-
-//ProgrammingAdvices.com
-//Mohammed Abu-Hadhoud
-
 #pragma once
 
 #include <iostream>
 #include <vector>
-
 using namespace std;
 
 class clsString 
@@ -27,11 +22,13 @@ public:
         _Value = Value;
     }
 
-    void SetValue(string Value) {
+    void SetValue(string Value) 
+    {
         _Value = Value;
     }
 
-    string GetValue() {
+    string GetValue() 
+    {
         return _Value;
     }
 
@@ -51,12 +48,11 @@ public:
    static short CountWords(string S1)
     {
 
-        string delim = " "; // delimiter  
+        string delim = " "; 
         short Counter = 0;
         short pos = 0;
-        string sWord; // define a string variable  
+        string sWord; 
 
-        // use find() function to get the position of the delimiters  
         while ((pos = S1.find(delim)) != std::string::npos)
         {
             sWord = S1.substr(0, pos); // store the word   
@@ -65,13 +61,12 @@ public:
                 Counter++;
             }
 
-            //erase() until positon and move to next word.
             S1.erase(0, pos + delim.length());
         }
 
         if (S1 != "")
         {
-            Counter++; // it counts the last word of the string.
+            Counter++; 
         }
 
         return Counter;
@@ -106,7 +101,6 @@ public:
 
     void  UpperFirstLetterOfEachWord()
     {
-        // no need to return value , this function will directly update the object value  
        _Value = UpperFirstLetterOfEachWord(_Value);
     }
 
@@ -133,9 +127,6 @@ public:
 
     void  LowerFirstLetterOfEachWord()
     {
-
-       
-        // no need to return value , this function will directly update the object value  
         _Value = LowerFirstLetterOfEachWord(_Value);
     }
     
@@ -322,9 +313,8 @@ public:
       vector<string> vString;
 
       short pos = 0;
-      string sWord; // define a string variable  
+      string sWord; 
 
-      // use find() function to get the position of the delimiters  
       while ((pos = S1.find(Delim)) != std::string::npos)
       {
           sWord = S1.substr(0, pos); // store the word   
@@ -333,7 +323,7 @@ public:
               vString.push_back(sWord);
           }
 
-          S1.erase(0, pos + Delim.length());  /* erase() until positon and move to next word. */
+          S1.erase(0, pos + Delim.length());  
       }
 
       if (S1 != "")
@@ -353,7 +343,6 @@ public:
    static string TrimLeft(string S1)
   {
 
-
       for (short i = 0; i < S1.length(); i++)
       {
           if (S1[i] != ' ')
@@ -371,8 +360,6 @@ public:
 
    static string TrimRight(string S1)
   {
-
-
       for (short i = S1.length() - 1; i >= 0; i--)
       {
           if (S1[i] != ' ')
@@ -401,7 +388,6 @@ public:
 
    static string JoinString(vector<string> vString, string Delim)
   {
-
       string S1 = "";
 
       for (string& s : vString)
@@ -410,7 +396,6 @@ public:
       }
 
       return S1.substr(0, S1.length() - Delim.length());
-
 
   }
 
@@ -436,7 +421,6 @@ public:
 
       vString = Split(S1, " ");
 
-      // declare iterator
       vector<string>::iterator iter = vString.end();
 
       while (iter != vString.begin())
